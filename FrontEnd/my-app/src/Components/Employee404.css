@@ -1,0 +1,121 @@
+/* Full Page Background */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+}
+
+/* Main Container */
+
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+}
+
+/* Card */
+
+.error-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  padding: 60px 50px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  animation: fadeIn 0.6s ease-in-out;
+  max-width: 420px;
+  width: 100%;
+}
+
+/* 404 Number */
+
+.error-code {
+  font-size: 120px;
+  font-weight: 900;
+  margin: 0;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 5px;
+}
+
+/* Title */
+
+.error-title {
+  font-size: 30px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Description */
+
+.error-text {
+  font-size: 16px;
+  color: #f1f1f1;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* Button */
+
+.home-btn {
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+.home-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 114, 255, 0.4);
+}
+
+/* Click */
+
+.home-btn:active {
+  transform: scale(0.95);
+}
+
+/* Animation */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 500px) {
+  .error-card {
+    padding: 40px 25px;
+  }
+
+  .error-code {
+    font-size: 80px;
+  }
+
+  .error-title {
+    font-size: 24px;
+  }
+}

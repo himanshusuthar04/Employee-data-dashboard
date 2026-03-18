@@ -1,0 +1,474 @@
+/* ----- CSS CUSTOM PROPERTIES (THEME) ----- */
+:root {
+  /* Color palette - matching EmployeeData.css */
+  --primary: #667eea;
+  --primary-dark: #5a67d8;
+  --secondary: #764ba2;
+  --secondary-dark: #6b3f9e;
+  --accent-blue: #00c6ff;
+  --accent-blue-dark: #0072ff;
+  --accent-red: #ff416c;
+  --accent-red-dark: #ff4b2b;
+  --success: #28a745;
+  --danger: #dc3545;
+  --danger-dark: #a71d2a;
+  --light: #f8f9fa;
+  --dark: #343a40;
+  --gray: #6c757d;
+  --white: #ffffff;
+
+  /* Glass effect */
+  --glass-light: rgba(255, 255, 255, 0.15);
+  --glass-medium: rgba(255, 255, 255, 0.25);
+  --glass-heavy: rgba(255, 255, 255, 0.35);
+
+  /* Shadows */
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.25);
+
+  /* Typography */
+  --font-family: "Poppins", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --font-size-sm: clamp(0.8rem, 2vw, 0.9rem);
+  --font-size-base: clamp(0.9rem, 2.5vw, 1rem);
+  --font-size-lg: clamp(1.2rem, 4vw, 1.5rem);
+  --font-size-xl: clamp(1.8rem, 6vw, 2.2rem);
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Borders */
+  --border-radius-sm: 8px;
+  --border-radius-md: 15px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 30px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* Z-index layers */
+  --z-index-dropdown: 100;
+  --z-index-sticky: 200;
+  --z-index-modal: 300;
+  --z-index-popover: 400;
+  --z-index-tooltip: 500;
+}
+
+/* ----- GLOBAL RESET & BASE (scoped within component) ----- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ----- PAGE BACKGROUND (static gradient matching EmployeeData.css) ----- */
+.edit-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  padding: var(--spacing-md);
+}
+
+/* ----- LOADING TEXT ----- */
+.loading-text {
+  text-align: center;
+  margin-top: 200px;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--white);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  position: relative;
+  display: inline-block;
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: var(--glass-light);
+  backdrop-filter: blur(10px);
+  border-radius: var(--border-radius-xl);
+  box-shadow: var(--shadow-lg);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+/* ----- ENHANCED GLASS FORM CARD ----- */
+.form-container {
+  width: min(420px, 95%);
+  padding: var(--spacing-xl);
+  border-radius: var(
+    --border-radius-md
+  ); /* Matching EmployeeData.css border-radius */
+
+  /* Advanced glassmorphism with multiple layers */
+  background: var(--glass-light);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid var(--glass-medium);
+  box-shadow: var(--shadow-lg);
+
+  /* Entry animation */
+  animation: slideUpFade 0.6s var(--transition-base) forwards;
+  transform-origin: center;
+}
+
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ----- TITLE WITH GRADIENT TEXT AND CENTERED UNDERLINE ----- */
+.form-title {
+  text-align: center;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  letter-spacing: 1px;
+
+  /* Gradient text */
+  background: linear-gradient(135deg, var(--white), var(--light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+
+  /* Decorative underline - centered like EmployeeData.css */
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.form-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 25%;
+  width: 50%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--white), transparent);
+  border-radius: var(--border-radius-xl);
+  animation: expandWidth 0.8s var(--transition-base) forwards;
+}
+
+@keyframes expandWidth {
+  0% {
+    width: 0;
+    left: 50%;
+  }
+  100% {
+    width: 50%;
+    left: 25%;
+  }
+}
+
+/* ----- FORM ----- */
+.employee-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* ----- INPUT FIELDS ----- */
+.form-input {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-base);
+  outline: none;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  width: 100%;
+}
+
+.form-input:hover {
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.form-input:focus {
+  background: var(--white);
+  box-shadow: var(--shadow-hover), 0 0 0 3px rgba(102, 126, 234, 0.3); /* primary color tint */
+  transform: scale(1.02);
+}
+
+.form-input::placeholder {
+  color: var(--gray);
+  font-style: italic;
+  opacity: 0.7;
+  transition: opacity var(--transition-base);
+}
+
+.form-input:focus::placeholder {
+  opacity: 0.4;
+}
+
+/* ----- BUTTON GROUP ----- */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+/* Base button styles */
+.update-btn,
+.cancel-btn {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Shine effect (common for both buttons) */
+.update-btn::before,
+.cancel-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.6s ease;
+  z-index: -1;
+}
+
+.update-btn:hover::before,
+.cancel-btn:hover::before {
+  left: 100%;
+}
+
+/* Update button specific (blue gradient) */
+.update-btn {
+  background: linear-gradient(
+    45deg,
+    var(--accent-blue),
+    var(--accent-blue-dark)
+  );
+}
+
+.update-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover), 0 8px 20px rgba(0, 114, 255, 0.4);
+}
+
+.update-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Cancel button specific (red gradient) */
+.cancel-btn {
+  background: linear-gradient(45deg, var(--accent-red), var(--accent-red-dark));
+}
+
+.cancel-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover), 0 8px 20px rgba(255, 75, 43, 0.4);
+}
+
+.cancel-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Ripple effect on click */
+.update-btn::after,
+.cancel-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+  pointer-events: none;
+}
+
+.update-btn:active::after,
+.cancel-btn:active::after {
+  width: 200px;
+  height: 200px;
+}
+
+/* ----- RESPONSIVE DESIGN ----- */
+@media (max-width: 500px) {
+  .form-container {
+    width: 95%;
+    padding: var(--spacing-lg);
+  }
+
+  .form-title {
+    font-size: var(--font-size-lg);
+    white-space: normal;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .update-btn,
+  .cancel-btn {
+    margin: 0;
+    width: 100%;
+  }
+
+  .form-input {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 360px) {
+  .form-container {
+    padding: var(--spacing-md);
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* ----- ACCESSIBILITY ----- */
+:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .edit-page {
+    animation: none;
+  }
+
+  .form-container {
+    animation: none;
+  }
+
+  .form-title::after {
+    animation: none;
+    width: 50%;
+    left: 25%;
+  }
+
+  .loading-text {
+    animation: none;
+  }
+}
+
+/* ----- PRINT STYLES (optional) ----- */
+@media print {
+  .edit-page {
+    background: white;
+    min-height: auto;
+    display: block;
+    padding: 0;
+  }
+
+  .form-container {
+    background: white;
+    backdrop-filter: none;
+    box-shadow: none;
+    border: 1px solid #ccc;
+    width: 100%;
+    animation: none;
+  }
+
+  .form-title {
+    color: black;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    text-shadow: none;
+  }
+
+  .form-title::after {
+    background: #ccc;
+  }
+
+  .update-btn,
+  .cancel-btn {
+    background: #f0f0f0;
+    color: black;
+    box-shadow: none;
+    border: 1px solid #999;
+  }
+
+  .update-btn::before,
+  .cancel-btn::before {
+    display: none;
+  }
+
+  .form-input {
+    border: 1px solid #ddd;
+    background: white;
+    box-shadow: none;
+  }
+
+  .button-group {
+    page-break-inside: avoid;
+  }
+}
